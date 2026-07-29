@@ -136,13 +136,11 @@ class TurnoController {
     async updateEstado(req, res, next) {
         try {
             const { id } = req.params;
-
             const turno =
                 await turnoService.updateEstado(
                     id,
                     req.body.estado
                 );
-
             return res.status(200).json({
                 ok: true,
                 message: "Estado actualizado correctamente",

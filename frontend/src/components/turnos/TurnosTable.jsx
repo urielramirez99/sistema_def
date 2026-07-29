@@ -1,5 +1,6 @@
 import DataTable from "@/components/common/DataTable";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { formatDate } from "../../utils/date.js";
 
 function TurnosTable({
     turnos,
@@ -30,8 +31,7 @@ function TurnosTable({
         {
             key: "fecha",
             label: "Fecha",
-            render: turno =>
-                new Date(turno.fecha).toLocaleDateString("es-AR"),
+            render: turno => formatDate(turno.fecha),
         },
         {
             key: "horaInicio",

@@ -1,5 +1,6 @@
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
+import { formatDate } from "../../utils/date";
 
 function TurnoDetailModal({
     open,
@@ -53,7 +54,7 @@ function TurnoDetailModal({
                         Fecha
                     </p>
                     <p>
-                        {new Date(turno.fecha).toLocaleDateString()}
+                        {formatDate(turno.fecha)}
                     </p>
                 </div>
 

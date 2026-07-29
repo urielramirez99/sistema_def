@@ -41,6 +41,11 @@ class TurnoService {
         return response.data;
     }
 
+    async updateEstado(id, estado) {
+        const response = await api.patch(`/turnos/${id}/estado`, { estado });
+        return response.data;
+    }
+
     async remove(id) {
         const response = await api.delete(`/turnos/${id}`);
         return response.data;
