@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import Layout from "@/components/layout/Layout";
+
 import AgendaService from "@/services/agenda.service";
 import TurnoService from "@/services/turno.service";
 
@@ -58,6 +60,7 @@ function AgendaPage() {
 
     return (
 
+    <Layout>    
         <div className="space-y-6">
 
             <AgendaToolbar
@@ -71,6 +74,7 @@ function AgendaPage() {
                 onActualizarEstado={actualizarEstado}
             />
         </div>
+    </Layout>    
     );
 }
 

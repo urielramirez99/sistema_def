@@ -15,12 +15,5 @@ authRouter.get("/profile", authMiddleware, (req, res) => {
     })
 })
 
-/* router.post(
-    "/clientes",
-    authMiddleware,
-    roleMiddleware(["admin", "recepcionista"]),
-    clienteController.create
-);  */
-
 
 export default authRouter

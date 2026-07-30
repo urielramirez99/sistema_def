@@ -35,11 +35,24 @@ class TurnoRepository {
     }
 
     async findByProfesionalYFecha(profesionalId, fecha) {
-        return await Turno.find({
-            profesionalId,
-            fecha,
-            activo: true
-        }).sort({ horaInicio: 1 });
+    return await Turno.find({
+        profesionalId,
+        fecha,
+        activo: true
+    })
+    .populate("clienteId")
+    .populate("tratamientoId")
+    .populate({
+        path: "profesionalId",
+        populate: {
+            path: "userId",
+            select: "-password"
+        }
+    })
+    .populate("createdBy", "-password")
+    .sort({
+        horaInicio: 1
+    });
     }
 
     async findByCliente(clienteId) {
