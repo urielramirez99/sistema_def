@@ -1,61 +1,47 @@
 function DataTableRow({
     item,
     columns,
-    actions,
+    actions
 }) {
-
     return (
-
-        <tr className="border-b hover:bg-gray-50">
-
+        <tr className="border-b last:border-none hover:bg-slate-50 transition">
             {columns.map(column => (
-
                 <td
                     key={column.key}
-                    className={`px-4 py-3 ${column.className || ""}`}
+                    className="px-6 py-4"
                 >
-
                     {column.render
                         ? column.render(item)
                         : item[column.key]}
-
                 </td>
-
             ))}
-
-            {actions?.length > 0 && (
-
-                <td className="px-4 py-3 text-center">
-
+            {!!actions.length && (
+                <td className="px-6 py-4">
                     <div className="flex justify-center gap-2">
-
-                        {actions.map(action => (
-
-                            <button
-                                key={action.label}
-                                title={action.label}
-                                className="p-2 rounded-md hover:bg-gray-100 transition duration-200"
-                                onClick={() => action.onClick(item)}
-                            >
-
-                                <action.icon
-                                    className={action.className}
-                                />
-
-                            </button>
-
-                        ))}
-
+                        {actions.map((action, index) => {
+                            const Icon = action.icon;
+                            return (
+                                <button
+                                    key={index}
+                                    onClick={() => action.onClick(item)}
+                                    className={`
+                                        rounded-lg p-2 transition
+                                        ${
+                                            action.danger
+                                                ? "hover:bg-red-100 text-red-600"
+                                                : "hover:bg-slate-200"
+                                        }
+                                    `}
+                                >
+                                    <Icon size={18} />
+                                </button>
+                            );
+                        })}
                     </div>
-
                 </td>
-
             )}
-
         </tr>
-
     );
-
 }
 
 export default DataTableRow;

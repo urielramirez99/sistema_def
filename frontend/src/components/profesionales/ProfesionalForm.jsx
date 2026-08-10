@@ -24,35 +24,35 @@ function ProfesionalForm({
             initialData?.colorCalendario || "#FF69B4",
     }); 
         useEffect(() => {
-        async function loadData() {
-            try {
-                const [usuariosRes, tratamientosRes] =
+            async function loadData() {
+                try {
+                    const [usuariosRes, tratamientosRes] =
                     await Promise.all([
-                        UserService.getProfesionalesDisponibles(),
+                        UserService.getAll(),
                         TratamientoService.getAll(),
                     ]);
-
-                let usuarios = usuariosRes.payload;
+                    let usuarios = usuariosRes.payload.filter(
+                    usuario =>
+                        usuario.rol === "profesional" &&
+                        usuario.activo);
                     if (
-                        initialData?.userId &&
-                        !usuarios.some(
-                        u => u._id === initialData.userId._id
-                        )
-                    ) {
-                        usuarios = [
+                    initialData?.userId &&
+                    !usuarios.some(
+                        u => u._id === initialData.userId._id)
+                    ){
+                    usuarios = [
                         initialData.userId,
                         ...usuarios,
-                        ];
+                    ];
                     }
-
                 setUsuarios(usuarios);
                 setTratamientos(tratamientosRes.payload);
             } catch (error) {
                 console.error(error);
             }
-        }
-        loadData();
-        }, [initialData]);
+            }
+            loadData();
+            }, [initialData]);
     
     function handleChange(e) {
         const { name, value } = e.target;
