@@ -6,6 +6,9 @@ import DashboardService from "@/services/dashboard.service";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import StatsGrid from "@/components/dashboard/StatsGrid";
 import UpcomingAppointments from "@/components/dashboard/UpcomingAppointments";
+import QuickActions from "@/components/dashboard/QuickActions";
+import TodaySummary from "@/components/dashboard/TodaySummary";
+import TurnosStatus from "@/components/dashboard/TurnosStatus";
 
 function DashboardPage() {
 
@@ -32,21 +35,29 @@ function DashboardPage() {
         );
     }
     return (
-        <Layout>
+    <Layout>
 
         <div className="space-y-8">
+            <DashboardHeader />
 
-        <DashboardHeader />
+            <StatsGrid
+                estadisticas={dashboard.estadisticas}
+            />
 
-        <StatsGrid
-            estadisticas={dashboard.estadisticas}
-        />
+            <TodaySummary
+                resumen={dashboard.resumenTurnosHoy}
+            />
 
-        <UpcomingAppointments
-            turnos={dashboard.proximosTurnos}
-        />
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <TurnosStatus
+                    resumen={dashboard.resumenTurnosHoy}
+                />
 
-    </div>
+                <UpcomingAppointments
+                    turnos={dashboard.proximosTurnos}
+                />
+            </div>
+        </div>
 
     </Layout>
     );

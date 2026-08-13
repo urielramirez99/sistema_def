@@ -31,9 +31,18 @@ class DashboardRepository {
     }
 
     async getProximosTurnos(limite = 5) {
+
+    const inicioHoy = new Date();
+    inicioHoy.setHours(0, 0, 0, 0);
+
+    const finHoy = new Date();
+    finHoy.setHours(23, 59, 59, 999);
+
     return await TurnoModel.find({
         activo: true,
-        fecha: { $gte: new Date() }
+        fecha: {
+            $gte: inicioHoy
+        }
     })
         .populate("clienteId", "nombre apellido")
         .populate({
@@ -70,6 +79,33 @@ class DashboardRepository {
         estado: "cancelado",
         activo: true
     });
+    }
+
+    async getResumenTurnosHoy(fecha) {
+        const [pendientes, confirmados, cancelados] =
+        await Promise.all([
+            TurnoModel.countDocuments({
+                fecha,
+                estado: "pendiente",
+                activo: true
+            }),
+            TurnoModel.countDocuments({
+                fecha,
+                estado: "confirmado",
+                activo: true
+            }),
+            TurnoModel.countDocuments({
+                fecha,
+                estado: "cancelado",
+                activo: true
+            })
+        ]);
+    return {
+        pendientes,
+        confirmados,
+        cancelados,
+        total: pendientes + confirmados + cancelados
+    };
     }
 
 }
