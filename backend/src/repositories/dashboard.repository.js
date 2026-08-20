@@ -108,6 +108,68 @@ class DashboardRepository {
     };
     }
 
+    async countTurnosProfesionalHoy(profesionalId, fecha) {
+    return await TurnoModel.countDocuments({
+        profesionalId,
+        fecha,
+        activo: true
+    });
+    }
+
+async countTurnosProfesionalPendientes(profesionalId) {
+    return await TurnoModel.countDocuments({
+        profesionalId,
+        estado: "pendiente",
+        activo: true
+    });
+}
+
+async countTurnosProfesionalConfirmados(profesionalId) {
+    return await TurnoModel.countDocuments({
+        profesionalId,
+        estado: "confirmado",
+        activo: true
+    });
+}
+
+async countTurnosProfesionalCancelados(profesionalId) {
+    return await TurnoModel.countDocuments({
+        profesionalId,
+        estado: "cancelado",
+        activo: true
+    });
+}
+
+async countClientesProfesional(profesionalId) {
+    const clientes = await TurnoModel.distinct(
+        "clienteId",
+        {
+            profesionalId,
+            activo: true
+        }
+    );
+    return clientes.length;
+    }
+
+async getProximosTurnosProfesional(
+    profesionalId,
+    limite = 5 ){
+    return await TurnoModel.find({
+        profesionalId,
+        activo: true,
+        fecha: {
+            $gte: new Date()
+        }
+    })
+        .populate("clienteId", "nombre apellido")
+        .populate("tratamientoId", "nombre")
+        .sort({
+            fecha: 1,
+            horaInicio: 1
+        })
+        .limit(limite);
+    }
+
 }
 
 export default new DashboardRepository();

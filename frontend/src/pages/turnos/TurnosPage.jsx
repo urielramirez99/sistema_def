@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useToast } from "@/context/ToastContext";
+import { useAuth } from "@/context/AuthContext";
 
 import turnoService from "../../services/turno.service.js";
 import Layout from "@/components/layout/Layout";
@@ -12,20 +13,23 @@ import TurnoDetailModal from "@/components/turnos/TurnoDetailModal";
 import TurnoFormModal from "@/components/turnos/TurnoFormModal";
 
 function TurnosPage() {
+    const { hasRole } = useAuth();
+    const puedeGestionarTurnos = hasRole(
+        "admin",
+        "recepcionista"
+    );
+    const puedeEliminarTurnos = hasRole(
+        "admin"
+    );
+
     const [turnos, setTurnos] = useState([]);
-
     const [loading, setLoading] = useState(true);
-
     const [search, setSearch] = useState("");
-
     const [turnoSeleccionado, setTurnoSeleccionado] = useState(null);
-
     const [openDetail, setOpenDetail] = useState(false);
     const [openForm, setOpenForm] = useState(false);
     const [openDelete, setOpenDelete] = useState(false);
-
     const [loadingDelete, setLoadingDelete] = useState(false);
-    
     const { showToast } = useToast();
 
     async function loadData() {
@@ -122,11 +126,12 @@ async function handleDelete() {
 
             <div className="space-y-6"> 
             
-            <PageHeader
-                title="Turnos"
+            <PageHeader 
+                title="Turnos" 
                 subtitle="Administración de turnos"
-                actionLabel="+ Nuevo turno"
-                onAction={handleCreate}
+                showAction={puedeGestionarTurnos}
+                actionLabel="+ Nuevo turno" 
+                onAction={handleCreate} 
             />
 
             <SearchInput
@@ -135,11 +140,19 @@ async function handleDelete() {
                 placeholder="Buscar cliente, profesional..."
             />
 
-            <TurnosTable
-                turnos={turnosFiltrados}
+            <TurnosTable 
+                turnos={turnosFiltrados} 
                 onView={handleView}
-                onEdit={handleEdit}
-                onDelete={handleOpenDelete}
+                onEdit={
+                    puedeGestionarTurnos
+                        ? handleEdit
+                        : undefined
+                }
+                onDelete={
+                    puedeEliminarTurnos
+                        ? handleOpenDelete
+                        : undefined
+                }
             />
 
             <TurnoDetailModal

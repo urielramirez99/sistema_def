@@ -120,8 +120,33 @@ class TurnoService {
     return await TurnoRepository.findById(nuevoTurno._id);
     }
 
-    async findAll() {  
-    return await TurnoRepository.findAll();
+    async findAll(user) {
+    // Admin y recepcionista pueden ver todos los turnos
+    if (
+        user.rol === "admin" ||
+        user.rol === "recepcionista"
+    ){
+        return await TurnoRepository.findAll();
+    }
+    if (user.rol === "profesional") {
+        const profesional =
+            await ProfesionalRepository.findByUserId(
+                user._id
+            );
+        if (!profesional) {
+            throw new ServerError(
+                "No existe una ficha profesional asociada a este usuario",
+                404
+            );
+        }
+        return await TurnoRepository.findByProfesional(
+            profesional._id
+        );
+    }
+    throw new ServerError(
+        "No tienes permisos para ver los turnos",
+        403
+    );
     }
 
     async findById(id) {

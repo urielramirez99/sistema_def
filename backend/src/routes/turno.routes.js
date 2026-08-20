@@ -17,7 +17,7 @@ authrouter.post(
 authrouter.get(
     "/",
     authMiddleware,
-    roleMiddleware(["admin", "recepcionista"]),
+    roleMiddleware(["admin", "recepcionista", "prefesional"]),
     turnoController.findAll
 );
 

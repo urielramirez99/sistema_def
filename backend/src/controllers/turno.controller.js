@@ -20,16 +20,17 @@ class TurnoController {
     }
 
     async findAll(req, res, next) {
-        try {
-            const turnos = await turnoService.findAll();
-
-            return res.status(200).json({
-                ok: true,
-                payload: turnos
-            });
-        } catch (error) {
-            next(error);
-        }
+    try {
+        const turnos = await turnoService.findAll(
+            req.user
+        );
+        return res.status(200).json({
+            ok: true,
+            payload: turnos
+        });
+    } catch (error) {
+        next(error);
+    }
     }
 
     async findById(req, res, next) {

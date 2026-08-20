@@ -29,7 +29,13 @@ function AppRoutes() {
             <Route
                 path="/dashboard"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute
+                        allowedRoles={[
+                            "admin",
+                            "recepcionista",
+                            "profesional"
+                        ]}
+                    >
                         <DashboardPage />
                     </PrivateRoute>
                 }
@@ -38,17 +44,14 @@ function AppRoutes() {
             <Route
                 path="/agenda"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute
+                        allowedRoles={[
+                            "admin",
+                            "recepcionista",
+                            "profesional"
+                        ]}
+                    >
                         <AgendaPage />
-                    </PrivateRoute>
-                }
-            />
-
-            <Route
-                path="/clientes"
-                element={
-                    <PrivateRoute>
-                        <ClientesPage />
                     </PrivateRoute>
                 }
             />
@@ -56,16 +59,52 @@ function AppRoutes() {
             <Route
                 path="/turnos"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute
+                        allowedRoles={[
+                            "admin",
+                            "recepcionista",
+                            "profesional"
+                        ]}
+                    >
                         <TurnosPage />
                     </PrivateRoute>
                 }
             />
 
             <Route
+                path="/clientes"
+                element={
+                    <PrivateRoute
+                        allowedRoles={[
+                            "admin",
+                            "recepcionista"
+                        ]}
+                    >
+                        <ClientesPage />
+                    </PrivateRoute>
+                }
+            />
+
+            <Route
+                path="/tratamientos"
+                element={
+                    <PrivateRoute
+                        allowedRoles={[
+                            "admin",
+                            "recepcionista",
+                            "profesional"
+                        ]}
+                    >
+                        <TratamientosPage />
+                    </PrivateRoute>
+                }
+            />
+
+            
+            <Route
                 path="/profesionales"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute allowedRoles={["admin"]}>
                         <ProfesionalesPage />
                     </PrivateRoute>
                 }
@@ -74,25 +113,16 @@ function AppRoutes() {
             <Route
                 path="/profesionales/:id/horarios"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute allowedRoles={["admin"]}>
                         <HorariosProfesionalPage />
                     </PrivateRoute>
                 }
             />
-
-            <Route
-                path="/tratamientos"
-                element={
-                    <PrivateRoute>
-                        <TratamientosPage />
-                    </PrivateRoute>
-                }
-            />
-
+            
             <Route
                 path="/usuarios"
                 element={
-                    <PrivateRoute>
+                    <PrivateRoute allowedRoles={["admin"]}>
                         <UsuariosPage />
                     </PrivateRoute>
                 }
@@ -100,7 +130,12 @@ function AppRoutes() {
 
             <Route
                 path="*"
-                element={<Navigate to="/dashboard" replace />}
+                element={
+                    <Navigate
+                        to="/dashboard"
+                        replace
+                    />
+                }
             />
 
         </Routes>
